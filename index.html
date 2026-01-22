@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#1e3a8a',    // Brand Primary
+                        'brand-accent': '#3b82f6',  // Brand Accent
+                        'brand-bg': '#f8fafc',      // Surface Light
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Gourmet Digital</title>
+</head>
+<body class="bg-brand-bg text-brand-dark min-h-screen flex">
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-brand-dark text-brand-bg transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 shadow-2xl">
+        <div class="p-6">
+            <h2 class="text-2xl font-bold border-b border-brand-accent pb-2 mb-8">Menú Carnívoro</h2>
+            
+            <nav class="space-y-4">
+                <p class="text-xs uppercase text-brand-accent font-semibold tracking-widest px-4">Categorías</p>
+                
+                <button onclick="filterByCategory('Beef')" class="w-full flex items-center space-x-3 py-2.5 px-4 rounded-lg transition duration-200 hover:bg-brand-accent group">
+                    <span class="text-lg group-hover:scale-125 transition-transform">🥩</span>
+                    <span>Recetas de Res</span>
+                </button>
+
+                <button onclick="filterByCategory('Chicken')" class="w-full flex items-center space-x-3 py-2.5 px-4 rounded-lg transition duration-200 hover:bg-brand-accent group">
+                    <span class="text-lg group-hover:scale-125 transition-transform">🍗</span>
+                    <span>Pollo</span>
+                </button>
+
+                <button onclick="filterByCategory('Lamb')" class="w-full flex items-center space-x-3 py-2.5 px-4 rounded-lg transition duration-200 hover:bg-brand-accent group">
+                    <span class="text-lg group-hover:scale-125 transition-transform">🍖</span>
+                    <span>Cordero</span>
+                </button>
+
+                <button onclick="filterByCategory('Pork')" class="w-full flex items-center space-x-3 py-2.5 px-4 rounded-lg transition duration-200 hover:bg-brand-accent group">
+                    <span class="text-lg group-hover:scale-125 transition-transform">🥓</span>
+                    <span>Cerdo</span>
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 lg:p-10">
+        
+        <button onclick="toggleSidebar()" class="lg:hidden mb-6 p-2 bg-brand-accent text-white rounded-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+
+        <div class="border-l-8 border-red-600 bg-red-50 p-5 mb-8 rounded-r-lg shadow-sm">
+            <h4 class="text-red-800 font-bold uppercase text-xs tracking-tighter">Aviso</h4>
+            <p class="text-red-700 text-sm">Selecciona una categoría en el menú para actualizar el Grid de platos.</p>
+        </div>
+
+        <div id="grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+
+        <div class="mt-12 p-8 bg-white rounded-xl shadow-md max-w-md border border-gray-100">
+            <h3 class="mb-4 font-bold text-brand-dark flex justify-between">
+                Sincronización API <span>100%</span>
+            </h3>
+            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                <div class="bg-brand-accent h-4 rounded-full" style="width: 100%"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 bg-black/60 hidden z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-brand-bg max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl shadow-2xl border border-white/20">
+            <div id="modal-content" class="p-8 text-center lg:text-left">
+                </div>
+            <div class="p-4 bg-gray-50 border-t flex justify-end">
+                <button onclick="closeModal()" class="bg-brand-dark text-white px-8 py-2 rounded-lg font-semibold transition hover:bg-brand-accent hover:scale-105">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
